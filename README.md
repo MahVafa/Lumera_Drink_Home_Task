@@ -2,55 +2,58 @@
 
 ## Project overview
 
-This submission investigates the relationship between production, cooling demand, and energy consumption at Lumera Drinks. The work combines data cleaning, predictive modelling, engineering calculations, and statistical evaluation of an operational intervention.
+This repository contains the analysis and deliverables prepared for the CoverTech – Lumera Drinks Applied Scientist take-home assignment. The work focuses on cooling-energy analysis, production scenarios, intervention assessment, and the formulation of a cooling optimization problem.
 
-The analysis covers **Depths 1–3** of the assignment. Depth 4 was intentionally left unfinished to prioritize a more careful investigation of the data, physical cooling requirements, and claimed energy savings.
+## Repository structure
 
-## Folder and file structure
-
-| Folder / file | Contents |
+| Folder / File | Contents |
 |---|---|
-| `work/` | Python scripts, analysis outputs, and technical reports for Depths 1–3. |
-| `hand-over/` | Technical handover material explaining the approach, assumptions, findings, and limitations for the next engineer. |
-| `owner-note.md` | A short, non-technical summary for Dario, focusing on the business findings and their implications. |
-| `ai-record/` | Record of AI assistance chats, along with how AI was used during the assignment. |
-| `your-ideas.md` | Suggestions for further improvements in production planning, inventory optimization, cooling management, data collection, and energy monitoring. |
-| `README.md` | This overview of the submission and its completion status. |
+| `data/` | Original assignment datasets, equipment specifications, production records, BMS measurements, and unseen-day planning files. |
+| `work/` | Python scripts, data preparation, exploratory analysis, forecasting, engineering calculations, statistical tests, and optimization formulation. |
+| `hand-over/` | Handover documentation describing completed work, key findings, limitations, and recommended next steps. |
+| `ai-record/` | Record of AI assistance used during the assignment. |
+| `owner-note.md` | Short, non-technical summary of the main findings for the business owner. |
+| `your-ideas.md` | Additional ideas and recommendations for improving production planning and cooling-energy management. |
 
-## Work completed
+## Before running the Python scripts
 
-**Depth 1 – Shore: Data and pilot-model assessment**
+The scripts use local file paths. Before running them on another computer, update the main directory path in each script to match the location of the downloaded project.
 
-- Inspected and cleaned the supplied datasets.
-- Documented data-quality issues and cleaning decisions.
-- Evaluated the pilot model using the supplied inputs.
-- Conducted a fairer chronological test using information available before the prediction period.
+For example, replace:
 
-**Depth 2 – Shallows: Physics-based cooling analysis**
+```python
+BASE = r"C:\Users\Mahyar\Desktop\Task_CoverTech"
+```
 
-- Developed a physics-based cooling-demand model based on production volumes, product temperatures, and equipment characteristics.
-- Compared physical cooling estimates with the pilot model.
-- Investigated cooling requirements under different operating conditions.
-- Formulated a one-day cooling-planning problem, including decision variables, constraints, and an objective.
+with the actual project directory on your computer.
 
-**Depth 3 – Deep Water: Intervention assessment**
+Check the following paths in the relevant scripts:
 
-- Evaluated Imre's July intervention using before-and-after operational data.
-- Estimated the adjusted daily energy saving and its 95% confidence interval.
-- Tested the statistical significance of the estimated reduction.
-- Calculated the minimum detectable saving and assessed whether the evidence supports the claimed improvement.
+| File / Folder | Purpose |
+|---|---|
+| `data/bms-cooling-loop-15min.csv` | 15-minute cooling-loop and chiller measurements. |
+| `data/bms-site-hourly.csv` | Hourly site and outdoor-temperature measurements. |
+| `data/filling-hourly-by-format.csv` | Hourly production volumes by packaging format. |
+| `data/equipment-ratings.xlsx` | Cooling equipment ratings and technical specifications. |
+| `data/unseen-day/` | Unseen-day production plan, weather, and electricity prices. |
 
-## Where I stopped
+Also check the output paths in each script to ensure that generated CSV and other result files are saved in the intended project folders.
 
-The submission stops at **Depth 3**.
+**Important:** Keep the original folder structure intact, particularly the relationship between `work/` and `data/`, unless you also update the corresponding paths in the scripts.
 
-**Depth 4 – Open Sea** was not completed. This means the unseen-day hourly forecasting were not delivered while the numerical optimization of the cooling plan was delivered without validation of results. 
+## Work completed and stopping point
 
-The results should therefore be interpreted as an investigation of data quality, cooling physics and constraints, and production volume constraint.
+- **Depth 1 – Data and forecasting:** Data inspection, cleaning decisions, cooling-energy analysis, and a pilot forecasting model. Chronological testing revealed weaker predictive performance than the initial pilot results, so further model validation is needed.
+- **Depth 2 – Cooling physics and scenarios:** Estimated product cooling loads and evaluated the effects of cooling efficiency, electricity prices, and production shifting.
+- **Depth 3 – Intervention assessment:** Evaluated Imre's July intervention. The adjusted analysis estimated a statistically significant cooling-energy reduction of 134.7 kWh/day (7.20%), rather than the suggested 30%.
+- **Depth 4 – Optimization:** Developed a mathematical formulation for one-day cooling and production scheduling, but the optimization model was not completed or validated.
 
-## Important limitations
+**Stopping point:** Depths 1–3 were completed and documented. Depth 4 remained at the formulation stage. No validated optimized production schedule was produced.
 
-- Equipment ratings and engineering assumptions are not substitutes for direct measurements.
-- The supplied M4 meter covers the two chillers, not the complete cooling plant.
-- Model performance and intervention estimates should be interpreted within the limits of the available data.
-- Further validation and operational monitoring are recommended before using the findings for automated decisions.
+## Important note
+
+Forecasting performance requires further validation, Depth 2 results are scenario-based estimates, and Depth 3 provides an adjusted statistical estimate rather than definitive proof of causality. Depth 4 should not be used for operational decisions until its model is completed and validated.
+
+## Suggested starting point
+
+Read this README first, then review `hand-over/` for the detailed handover and `work/` for the scripts, calculations, and technical results.
