@@ -1,12 +1,12 @@
 # How I Used AI
 
-1. I first shared the Cover_Tech excel files and notes with ChatGPT to understand the business problem ( I even make myself known to some physics and thermodynamic concepts vefore starting depth 1), data structure, and expected deliverables.
+1. I first shared the Cover_Tech excel files and notes with ChatGPT to understand the business problem , data structure, and expected deliverables.
 2. I used AI to help inspect the datasets, identify data-quality issues (such as missing values, duplicates, wrong or missing intervals), and structure the analysis into the four assignment depths.
 3. I used Python, statistical methods, and optimization models to investigate the cooling system's energy consumption and potential operational improvements.
 4. One important decision was to forecast chiller power using production volume and outdoor temperature as independent variables, and using those information existing before prediction (Unlike pilot model in Depth 1).
-5. 
+5. I used AI as a learning assistant to understand unfamiliar concepts, particularly cooling physics, and thermodynamics. I asked follow-up questions and requested simpler explanations whenever necessary so I could understand the logic behind the calculations.
 6. I asked AI to explain the statistical reasoning behind the intervention analysis, including confidence intervals, detectable savings, and the limitations of causal interpretation.
-7. AI made mistakes during the process. For example, an earlier time-series approach introduced a one-period t-test to simply comapre mean before and after intervention. I identified the issue and requested a correction for a better method.
+7. AI made mistakes during the process. For example, an earlier approach for depth 3  introduced a one-period t-test to simply comapre mean before and after intervention. I identified the issue and requested a correction for a better method.
 8. I also challenged suggestions and code that did not match the assignment requirements, including unnecessary libraries, incorrect file paths, etc.
 9. I tried my best to validate results before finalizing each depth.
 10. I stopped in the middle of Depth 4 after solving the initial mathematical model with Pyomo library. I did not have time to check the results or make more configuration about the model. I also ignored the first part of Depth 4 (forecasting).
